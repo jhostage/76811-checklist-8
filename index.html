@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voice-Controlled Checklist</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Voice-Controlled Checklist</h1>
+    <div class="topbar">
+      <button id="micBtn" aria-pressed="false"><span id="micTxt">Start listening</span></button>
+      <p id="status">Press button or spacebar to start.</p>
+      <button id="toggleAliases" class="ghost" title="Show/Hide Aliases">Aliases ▸</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="aliasesPanel" aria-label="Aliases panel">
+      <h2>Aliases</h2>
+
+      <form id="aliasForm" class="alias-form" autocomplete="off">
+        <label class="field">
+          <span>When I say…</span>
+          <input id="aliasSpoken" type="text" placeholder="e.g., sis-turna magna" />
+        </label>
+        <label class="field">
+          <span>Map to item…</span>
+          <input id="aliasTarget" list="itemList" type="text" placeholder="Start typing item name…" />
+          <datalist id="itemList"></datalist>
+        </label>
+        <button type="submit" class="primary">Add alias</button>
+      </form>
+
+      <div class="alias-actions">
+        <button id="clearAliases" class="danger">Clear all</button>
+      </div>
+
+      <ul id="aliasList" class="alias-list" aria-live="polite" aria-relevant="all">
+        <!-- Aliases will render here -->
+      </ul>
+    </aside>
+
+    <main>
+      <ul id="list" class="sections">
+        <!-- Head/Neck -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Head/Neck</strong>
+            <form class="adder" aria-label="Add item to Head/Neck">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="vault"><input type="checkbox"><label>Vault</label><button class="del" title="Remove">×</button></li>
+            <li data-text="csp"><input type="checkbox"><label>CSP</label><button class="del" title="Remove">×</button></li>
+            <li data-text="parenchyma"><input type="checkbox"><label>Parenchyma</label><button class="del" title="Remove">×</button></li>
+            <li data-text="lateral ventricles"><input type="checkbox"><label>Lateral ventricles</label><button class="del" title="Remove">×</button></li>
+            <li data-text="corpus callosum"><input type="checkbox"><label>Corpus callosum</label><button class="del" title="Remove">×</button></li>
+            <li data-text="falx"><input type="checkbox"><label>Falx</label><button class="del" title="Remove">×</button></li>
+            <li data-text="third ventricle"><input type="checkbox"><label>Third ventricle</label><button class="del" title="Remove">×</button></li>
+            <li data-text="fourth ventricle"><input type="checkbox"><label>Fourth ventricle</label><button class="del" title="Remove">×</button></li>
+            <li data-text="choroids"><input type="checkbox"><label>Choroids</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cerebellum"><input type="checkbox"><label>Cerebellum</label><button class="del" title="Remove">×</button></li>
+            <li data-text="vermis"><input type="checkbox"><label>Vermis</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cisterna magna"><input type="checkbox"><label>Cisterna Magna</label><button class="del" title="Remove">×</button></li>
+            <li data-text="nuchal fold"><input type="checkbox"><label>Nuchal fold</label><button class="del" title="Remove">×</button></li>
+            <li data-text="neck"><input type="checkbox"><label>Neck</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Face -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Face</strong>
+            <form class="adder" aria-label="Add item to Face">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="profile"><input type="checkbox"><label>Profile</label><button class="del" title="Remove">×</button></li>
+            <li data-text="nasal bone"><input type="checkbox"><label>Nasal bone</label><button class="del" title="Remove">×</button></li>
+            <li data-text="coronal face"><input type="checkbox"><label>Coronal face</label><button class="del" title="Remove">×</button></li>
+            <li data-text="lips"><input type="checkbox"><label>Lips</label><button class="del" title="Remove">×</button></li>
+            <li data-text="lenses"><input type="checkbox"><label>Lenses</label><button class="del" title="Remove">×</button></li>
+            <li data-text="orbits"><input type="checkbox"><label>Orbits</label><button class="del" title="Remove">×</button></li>
+            <li data-text="ears"><input type="checkbox"><label>Ears</label><button class="del" title="Remove">×</button></li>
+            <li data-text="maxilla"><input type="checkbox"><label>Maxilla</label><button class="del" title="Remove">×</button></li>
+            <li data-text="mandible"><input type="checkbox"><label>Mandible</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Heart -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Heart</strong>
+            <form class="adder" aria-label="Add item to Heart">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="cardiac activity"><input type="checkbox"><label>Cardiac activity</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cardiac rhythm"><input type="checkbox"><label>Cardiac rhythm</label><button class="del" title="Remove">×</button></li>
+            <li data-text="four chamber"><input type="checkbox"><label>Four chamber</label><button class="del" title="Remove">×</button></li>
+            <li data-text="rvot"><input type="checkbox"><label>RVOT</label><button class="del" title="Remove">×</button></li>
+            <li data-text="lvot"><input type="checkbox"><label>LVOT</label><button class="del" title="Remove">×</button></li>
+            <li data-text="septum"><input type="checkbox"><label>Septum</label><button class="del" title="Remove">×</button></li>
+            <li data-text="three vessel view"><input type="checkbox"><label>Three vessel view</label><button class="del" title="Remove">×</button></li>
+            <li data-text="three vessel trachea"><input type="checkbox"><label>Three vessel trachea</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cardiac situs"><input type="checkbox"><label>Cardiac situs</label><button class="del" title="Remove">×</button></li>
+            <li data-text="aortic arch"><input type="checkbox"><label>Aortic Arch</label><button class="del" title="Remove">×</button></li>
+            <li data-text="svc"><input type="checkbox"><label>SVC</label><button class="del" title="Remove">×</button></li>
+            <li data-text="ivc"><input type="checkbox"><label>IVC</label><button class="del" title="Remove">×</button></li>
+            <li data-text="ductal arch"><input type="checkbox"><label>Ductal Arch</label><button class="del" title="Remove">×</button></li>
+            <li data-text="crossing"><input type="checkbox"><label>Crossing</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Thorax -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Thorax</strong>
+            <form class="adder" aria-label="Add item to Thorax">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="lungs"><input type="checkbox"><label>Lungs</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cardiac axis"><input type="checkbox"><label>Cardiac axis</label><button class="del" title="Remove">×</button></li>
+            <li data-text="diaphragm"><input type="checkbox"><label>Diaphragm</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Abdomen -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Abdomen</strong>
+            <form class="adder" aria-label="Add item to Abdomen">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="situs"><input type="checkbox"><label>Situs</label><button class="del" title="Remove">×</button></li>
+            <li data-text="stomach"><input type="checkbox"><label>Stomach</label><button class="del" title="Remove">×</button></li>
+            <li data-text="bowel"><input type="checkbox"><label>Bowel</label><button class="del" title="Remove">×</button></li>
+            <li data-text="liver"><input type="checkbox"><label>Liver</label><button class="del" title="Remove">×</button></li>
+            <li data-text="abdominal wall"><input type="checkbox"><label>Abdominal wall</label><button class="del" title="Remove">×</button></li>
+            <li data-text="bladder"><input type="checkbox"><label>Bladder</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right kidney"><input type="checkbox"><label>Right kidney</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left kidney"><input type="checkbox"><label>Left kidney</label><button class="del" title="Remove">×</button></li>
+            <li data-text="renal arteries"><input type="checkbox"><label>Renal arteries</label><button class="del" title="Remove">×</button></li>
+            <li data-text="three vessel cord"><input type="checkbox"><label>Three vessel cord</label><button class="del" title="Remove">×</button></li>
+            <li data-text="umbilical vein"><input type="checkbox"><label>Umbilical vein</label><button class="del" title="Remove">×</button></li>
+            <li data-text="umbilical cord insertion fetus"><input type="checkbox"><label>Umbilical cord insertion fetus</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Spine -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Spine</strong>
+            <form class="adder" aria-label="Add item to Spine">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="cervical"><input type="checkbox"><label>Cervical</label><button class="del" title="Remove">×</button></li>
+            <li data-text="thoracic"><input type="checkbox"><label>Thoracic</label><button class="del" title="Remove">×</button></li>
+            <li data-text="lumbar"><input type="checkbox"><label>Lumbar</label><button class="del" title="Remove">×</button></li>
+            <li data-text="sacral"><input type="checkbox"><label>Sacral</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Extremities -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Extremities</strong>
+            <form class="adder" aria-label="Add item to Extremities">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="right humerus"><input type="checkbox"><label>Right humerus</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left humerus"><input type="checkbox"><label>Left humerus</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right forearm"><input type="checkbox"><label>Right forearm</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left forearm"><input type="checkbox"><label>Left forearm</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right hand"><input type="checkbox"><label>Right hand</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left hand"><input type="checkbox"><label>Left hand</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right fingers"><input type="checkbox"><label>Right fingers</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left fingers"><input type="checkbox"><label>Left fingers</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right femur"><input type="checkbox"><label>Right femur</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left femur"><input type="checkbox"><label>Left femur</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right lower leg"><input type="checkbox"><label>Right lower leg</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left lower leg"><input type="checkbox"><label>Left lower leg</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right foot"><input type="checkbox"><label>Right foot</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left foot"><input type="checkbox"><label>Left foot</label><button class="del" title="Remove">×</button></li>
+            <li data-text="right toes"><input type="checkbox"><label>Right toes</label><button class="del" title="Remove">×</button></li>
+            <li data-text="left toes"><input type="checkbox"><label>Left toes</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Genitalia -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Genitalia</strong>
+            <form class="adder" aria-label="Add item to Genitalia">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="genitalia"><input type="checkbox"><label>Genitalia</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+
+        <!-- Other -->
+        <li class="section">
+          <div class="section-head">
+            <strong>Other</strong>
+            <form class="adder" aria-label="Add item to Other">
+              <input type="text" placeholder="Add item…" />
+              <button type="submit" title="Add">＋</button>
+            </form>
+          </div>
+          <ul class="grid">
+            <li data-text="placenta"><input type="checkbox"><label>Placenta</label><button class="del" title="Remove">×</button></li>
+            <li data-text="placenta cord insertion"><input type="checkbox"><label>Placenta cord insertion</label><button class="del" title="Remove">×</button></li>
+            <li data-text="placenta location"><input type="checkbox"><label>Placenta location</label><button class="del" title="Remove">×</button></li>
+            <li data-text="cervix"><input type="checkbox"><label>Cervix</label><button class="del" title="Remove">×</button></li>
+            <li data-text="adnexa"><input type="checkbox"><label>Adnexa</label><button class="del" title="Remove">×</button></li>
+            <li data-text="amniotic fluid volume"><input type="checkbox"><label>Amniotic fluid volume</label><button class="del" title="Remove">×</button></li>
+          </ul>
+        </li>
+      </ul>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
